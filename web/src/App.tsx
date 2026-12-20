@@ -4,6 +4,7 @@ import { EventPanel } from './components/EventPanel'
 import { lineStages } from './components/lineStages'
 import { MemoryPanel } from './components/MemoryPanel'
 import { MetricsPanel } from './components/MetricsPanel'
+import { PipelineDiagram } from './components/PipelineDiagram'
 import { PipelineView } from './components/PipelineView'
 import { ProgramEditor } from './components/ProgramEditor'
 import { RegisterPanel } from './components/RegisterPanel'
@@ -50,6 +51,7 @@ export default function App() {
         <div className="flex min-w-0 flex-col gap-3">
           <PipelineView record={record} listing={listing} />
           <EventPanel record={record} history={state.history} listing={listing} halt={state.snapshot?.halt ?? null} />
+          <PipelineDiagram history={state.history} listing={listing} />
         </div>
       </main>
       <div className="grid grid-cols-3 items-start gap-3 px-3 pb-3">
