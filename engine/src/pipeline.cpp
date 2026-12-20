@@ -93,9 +93,18 @@ void Pipeline::memory_access(Slot& slot) {
   }
 }
 
-void Pipeline::execute(Slot& slot, std::vector<Event>&) {
-  if (!slot.live()) return;
+std::optional<std::uint32_t> Pipeline::execute(Slot& slot, std::vector<Event>& events) {
+  if (!slot.live()) return std::nullopt;
   const auto imm = static_cast<std::uint32_t>(slot.insn.imm);
+  const auto flush = [&](std::uint32_t target) {
+    Event event{Event::Type::Flush};
+    event.is_jalr = slot.insn.kind == Kind::Jalr;
+    event.seq = slot.seq;
+    event.target = target;
+    events.push_back(event);
+    return std::optional<std::uint32_t>(target);
+  };
+
   switch (slot.insn.kind) {
     case Kind::AluReg: slot.result = alu(slot.insn.op, slot.a, slot.b); break;
     case Kind::AluImm: slot.result = alu(slot.insn.op, slot.a, imm); break;
@@ -105,12 +114,61 @@ void Pipeline::execute(Slot& slot, std::vector<Event>&) {
       slot.address = alu(slot.insn.op, slot.a, imm);
       slot.store_value = slot.b;
       break;
+    case Kind::Branch: {
+      slot.taken = branch_taken(slot.insn.op, slot.a, slot.b);
+      const std::uint32_t target = slot.pc + imm;
+      if (slot.taken && target % 4 != 0) {
+        slot.fail(HaltReason::InstrAddressMisaligned);
+        break;
+      }
+      Event event{Event::Type::Branch};
+      event.seq = slot.seq;
+      event.pc = slot.pc;
+      event.predicted = slot.predicted;
+      event.taken = slot.taken;
+      events.push_back(event);
+      if (slot.predicted != slot.taken) return flush(slot.taken ? target : slot.pc + 4);
+      break;
+    }
     case Kind::Jal:
-    case Kind::Jalr: slot.result = slot.pc + 4; break;
-    case Kind::Branch:
+      slot.result = slot.pc + 4;
+      if ((slot.pc + imm) % 4 != 0) slot.fail(HaltReason::InstrAddressMisaligned);
+      break;
+    case Kind::Jalr: {
+      slot.result = slot.pc + 4;
+      const std::uint32_t target = alu(slot.insn.op, slot.a, imm);
+      if (target % 4 != 0) {
+        slot.fail(HaltReason::InstrAddressMisaligned);
+        break;
+      }
+      return flush(target);
+    }
     case Kind::Halt:
     case Kind::Illegal: break;
   }
+  return std::nullopt;
+}
+
+bool Pipeline::must_stall(std::vector<Event>& events) const {
+  if (!id_.live()) return false;
+  // By now ex_ and mem_ have been evaluated, so a faulting slot has no destination.
+  const auto producer = [this](std::uint8_t reg) -> const Slot* {
+    if (ex_.writes(reg)) return &ex_;
+    if (mem_.writes(reg)) return &mem_;
+    return nullptr;
+  };
+  const Slot* source = nullptr;
+  std::uint8_t reg = 0;
+  if (id_.insn.reads_rs1) source = producer(reg = id_.insn.rs1);
+  if (source == nullptr && id_.insn.reads_rs2) source = producer(reg = id_.insn.rs2);
+  if (source == nullptr) return false;
+
+  Event event{Event::Type::Stall};
+  event.reg = reg;
+  event.seq = id_.seq;
+  event.producer_seq = source->seq;
+  events.push_back(event);
+  return true;
 }
 
 bool Pipeline::tick() {
@@ -142,18 +200,34 @@ bool Pipeline::tick() {
   }
 
   memory_access(mem_);
-  execute(ex_, record.events);
+  const std::optional<std::uint32_t> redirect = execute(ex_, record.events);
+  const bool stall = !redirect && must_stall(record.events);
 
   Slot issued = id_;  // ID reads registers after WB has written them
   issued.a = regs_[issued.insn.rs1];
   issued.b = regs_[issued.insn.rs2];
 
+  const auto mark_front = [&record](Mark mark) {
+    for (std::size_t i = 0; i < 2; ++i) {
+      if (record.cells[i].state == CellState::Instruction) record.cells[i].mark = mark;
+    }
+  };
   wb_ = mem_;
   mem_ = ex_;
-  ex_ = issued;
-  id_ = fetched;
-  pc_ = next_pc;
-  ++next_seq_;
+  if (redirect) {
+    mark_front(Mark::Flushed);
+    ex_ = id_ = Slot{CellState::Control};
+    pc_ = *redirect;
+    ++next_seq_;
+  } else if (stall) {
+    mark_front(Mark::Stalled);
+    ex_ = Slot{CellState::Data};
+  } else {
+    ex_ = issued;
+    id_ = fetched;
+    pc_ = next_pc;
+    ++next_seq_;
+  }
 
   record_ = std::move(record);
   if (metrics_.cycles >= config_.max_cycles) {

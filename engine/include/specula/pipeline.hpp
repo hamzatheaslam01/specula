@@ -53,7 +53,7 @@ class Pipeline {
     CellState state = CellState::Startup;
     std::uint32_t pc = 0;
     std::uint64_t seq = 0;
-    Insn insn;
+    Insn insn{};
     HaltReason fault = HaltReason::None;
     bool predicted = false, taken = false;
     std::uint32_t a = 0, b = 0;  // operand values
@@ -67,7 +67,8 @@ class Pipeline {
   Slot fetch(std::uint32_t& next_pc) const;
   void write_back();
   void memory_access(Slot& slot);
-  void execute(Slot& slot, std::vector<Event>& events);
+  std::optional<std::uint32_t> execute(Slot& slot, std::vector<Event>& events);  // redirect target
+  bool must_stall(std::vector<Event>& events) const;  // the data hazard check in ID
 
   std::vector<std::uint32_t> words_;
   Config config_;
