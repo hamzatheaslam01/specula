@@ -2,6 +2,8 @@
 
 #include <cstdio>
 
+#include "specula/isa.hpp"
+
 namespace specula {
 
 void JsonWriter::separate() {
@@ -65,6 +67,50 @@ void JsonWriter::number(double value) {
 void JsonWriter::boolean(bool value) { raw(value ? "true" : "false"); }
 
 void JsonWriter::null() { raw("null"); }
+
+void write_listing(JsonWriter& json, const Program& program) {
+  json.key("listing");
+  json.begin_array();
+  for (std::size_t i = 0; i < program.words.size(); ++i) {
+    const auto pc = static_cast<std::uint32_t>(4 * i);
+    char word[9];
+    std::snprintf(word, sizeof word, "%08x", program.words[i]);
+    json.begin_object();
+    json.key("pc");
+    json.integer(pc);
+    json.key("word");
+    json.string(word);
+    json.key("asm");
+    json.string(disassemble(program.words[i], pc));
+    json.key("line");
+    json.integer(program.lines[i]);
+    json.end_object();
+  }
+  json.end_array();
+  json.key("symbols");
+  json.begin_object();
+  for (const auto& [name, address] : program.symbols) {
+    json.key(name);
+    json.integer(address);
+  }
+  json.end_object();
+}
+
+void write_errors(JsonWriter& json, const std::vector<AsmError>& errors) {
+  json.key("errors");
+  json.begin_array();
+  for (const AsmError& error : errors) {
+    json.begin_object();
+    json.key("line");
+    json.integer(error.line);
+    json.key("code");
+    json.string(error.code);
+    json.key("message");
+    json.string(error.message);
+    json.end_object();
+  }
+  json.end_array();
+}
 
 void write_metrics(JsonWriter& json, const Metrics& metrics) {
   const auto count = [&json](std::string_view name, std::uint64_t value) {

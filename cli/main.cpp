@@ -6,7 +6,6 @@
 
 #include "specula/assembler.hpp"
 #include "specula/interpreter.hpp"
-#include "specula/isa.hpp"
 #include "specula/json.hpp"
 #include "specula/pipeline.hpp"
 #include "specula/types.hpp"
@@ -42,19 +41,7 @@ void print(const JsonWriter& json) { std::printf("%s\n", json.str().c_str()); }
 void print_errors(const std::vector<specula::AsmError>& errors) {
   JsonWriter json;
   json.begin_object();
-  json.key("errors");
-  json.begin_array();
-  for (const auto& error : errors) {
-    json.begin_object();
-    json.key("line");
-    json.integer(error.line);
-    json.key("code");
-    json.string(error.code);
-    json.key("message");
-    json.string(error.message);
-    json.end_object();
-  }
-  json.end_array();
+  specula::write_errors(json, errors);
   json.end_object();
   print(json);
 }
@@ -62,31 +49,7 @@ void print_errors(const std::vector<specula::AsmError>& errors) {
 void print_listing(const specula::Program& program) {
   JsonWriter json;
   json.begin_object();
-  json.key("listing");
-  json.begin_array();
-  for (std::size_t i = 0; i < program.words.size(); ++i) {
-    const auto pc = static_cast<std::uint32_t>(4 * i);
-    char word[9];
-    std::snprintf(word, sizeof word, "%08x", program.words[i]);
-    json.begin_object();
-    json.key("pc");
-    json.integer(pc);
-    json.key("word");
-    json.string(word);
-    json.key("asm");
-    json.string(specula::disassemble(program.words[i], pc));
-    json.key("line");
-    json.integer(program.lines[i]);
-    json.end_object();
-  }
-  json.end_array();
-  json.key("symbols");
-  json.begin_object();
-  for (const auto& [name, address] : program.symbols) {
-    json.key(name);
-    json.integer(address);
-  }
-  json.end_object();
+  specula::write_listing(json, program);
   json.end_object();
   print(json);
 }

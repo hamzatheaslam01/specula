@@ -3,6 +3,9 @@
 #include <string>
 #include <string_view>
 
+#include <vector>
+
+#include "specula/assembler.hpp"
 #include "specula/pipeline.hpp"
 
 namespace specula {
@@ -34,5 +37,8 @@ class JsonWriter {
 };
 
 void write_metrics(JsonWriter& json, const Metrics& metrics);  // the fields of section 5.6
+// These two add keys to an open object.
+void write_listing(JsonWriter& json, const Program& program);  // "listing" and "symbols"
+void write_errors(JsonWriter& json, const std::vector<AsmError>& errors);  // "errors"
 
 }  // namespace specula

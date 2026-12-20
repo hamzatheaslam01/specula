@@ -13,6 +13,7 @@ add_library(specula_core STATIC
   engine/src/memory.cpp
   engine/src/pipeline.cpp
   engine/src/predictor.cpp
+  engine/src/session.cpp
   engine/src/types.cpp
   engine/src/version.cpp)
 target_include_directories(specula_core PUBLIC engine/include)
