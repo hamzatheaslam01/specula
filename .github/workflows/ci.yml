@@ -15,9 +15,9 @@ jobs:
         run: bash scripts/engine.sh test
       # --stage limits the oracle comparison to what is implemented; remove it after T3.2.
       - name: Sanitizers
-        run: bash scripts/engine.sh asan --stage asm
+        run: bash scripts/engine.sh asan --stage sequential
       - name: Compare with the oracle
-        run: bash scripts/engine.sh diff --stage asm
+        run: bash scripts/engine.sh diff --stage sequential
 
   web:
     runs-on: ubuntu-latest
