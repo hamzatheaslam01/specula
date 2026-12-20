@@ -93,8 +93,30 @@ void Pipeline::memory_access(Slot& slot) {
   }
 }
 
+// Replaces operands of the instruction in EX with newer values from EX/MEM or MEM/WB.
+void Pipeline::forward(Slot& slot, std::vector<Event>& events) const {
+  const auto operand = [&](int number, std::uint8_t reg, std::uint32_t& value) {
+    // EX/MEM first: when both match, it holds the newer value. A load has no value there yet.
+    const bool from_ex_mem = mem_.writes(reg) && mem_.insn.kind != Kind::Load;
+    if (!from_ex_mem && !wb_.writes(reg)) return;
+    const Slot& producer = from_ex_mem ? mem_ : wb_;
+    value = producer.result;
+    Event event{Event::Type::Forward};
+    event.operand = number;
+    event.reg = reg;
+    event.from_ex_mem = from_ex_mem;
+    event.seq = slot.seq;
+    event.producer_seq = producer.seq;
+    event.value = value;
+    events.push_back(event);
+  };
+  if (slot.insn.reads_rs1) operand(1, slot.insn.rs1, slot.a);
+  if (slot.insn.reads_rs2) operand(2, slot.insn.rs2, slot.b);
+}
+
 std::optional<std::uint32_t> Pipeline::execute(Slot& slot, std::vector<Event>& events) {
   if (!slot.live()) return std::nullopt;
+  if (config_.forwarding) forward(slot, events);
   const auto imm = static_cast<std::uint32_t>(slot.insn.imm);
   const auto flush = [&](std::uint32_t target) {
     Event event{Event::Type::Flush};
@@ -153,6 +175,8 @@ bool Pipeline::must_stall(std::vector<Event>& events) const {
   if (!id_.live()) return false;
   // By now ex_ and mem_ have been evaluated, so a faulting slot has no destination.
   const auto producer = [this](std::uint8_t reg) -> const Slot* {
+    // With forwarding, only a load that is still in EX cannot supply its value in time.
+    if (config_.forwarding) return ex_.writes(reg) && ex_.insn.kind == Kind::Load ? &ex_ : nullptr;
     if (ex_.writes(reg)) return &ex_;
     if (mem_.writes(reg)) return &mem_;
     return nullptr;
@@ -165,6 +189,7 @@ bool Pipeline::must_stall(std::vector<Event>& events) const {
 
   Event event{Event::Type::Stall};
   event.reg = reg;
+  event.load_use = config_.forwarding;
   event.seq = id_.seq;
   event.producer_seq = source->seq;
   events.push_back(event);

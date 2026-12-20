@@ -67,6 +67,7 @@ class Pipeline {
   Slot fetch(std::uint32_t& next_pc) const;
   void write_back();
   void memory_access(Slot& slot);
+  void forward(Slot& slot, std::vector<Event>& events) const;
   std::optional<std::uint32_t> execute(Slot& slot, std::vector<Event>& events);  // redirect target
   bool must_stall(std::vector<Event>& events) const;  // the data hazard check in ID
 

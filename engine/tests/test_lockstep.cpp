@@ -75,6 +75,7 @@ void compare(const char* source, const Config& config) {
 TEST_CASE("pipeline and interpreter in lockstep") {
   const Config configs[] = {
       {false, PredictorKind::NotTaken},
+      {true, PredictorKind::NotTaken},
   };
   for (const Config& config : configs) {
     for (const char* source : kPrograms) compare(source, config);
