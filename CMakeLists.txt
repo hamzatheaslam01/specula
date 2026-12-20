@@ -6,7 +6,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(specula_core STATIC
   engine/src/alu.cpp
+  engine/src/assembler.cpp
   engine/src/isa.cpp
+  engine/src/json.cpp
   engine/src/memory.cpp
   engine/src/types.cpp
   engine/src/version.cpp)

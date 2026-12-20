@@ -13,7 +13,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
       - name: Unit tests
         run: bash scripts/engine.sh test
-      # asan and diff compare against the oracle; they are added after T1.3.
+      # --stage limits the oracle comparison to what is implemented; remove it after T3.2.
+      - name: Sanitizers
+        run: bash scripts/engine.sh asan --stage asm
+      - name: Compare with the oracle
+        run: bash scripts/engine.sh diff --stage asm
 
   web:
     runs-on: ubuntu-latest

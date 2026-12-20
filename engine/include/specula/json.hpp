@@ -1,0 +1,34 @@
+#pragma once
+#include <cstdint>
+#include <string>
+#include <string_view>
+
+namespace specula {
+
+// A small JSON writer. Call key() before each value inside an object.
+class JsonWriter {
+ public:
+  void begin_object() { open('{'); }
+  void end_object() { close('}'); }
+  void begin_array() { open('['); }
+  void end_array() { close(']'); }
+  void key(std::string_view name);
+  void string(std::string_view value);
+  void integer(std::int64_t value);
+  void number(double value);  // 6 decimals
+  void boolean(bool value);
+  void null();
+  const std::string& str() const { return out_; }
+
+ private:
+  void separate();
+  void raw(std::string_view text);
+  void open(char bracket);
+  void close(char bracket);
+  void quote(std::string_view text);
+
+  std::string out_;
+  bool need_comma_ = false;
+};
+
+}  // namespace specula
