@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { ConfigBar } from './components/ConfigBar'
 import { lineStages } from './components/lineStages'
+import { MemoryPanel } from './components/MemoryPanel'
+import { MetricsPanel } from './components/MetricsPanel'
 import { ProgramEditor } from './components/ProgramEditor'
+import { RegisterPanel } from './components/RegisterPanel'
 import { Toolbar } from './components/Toolbar'
 import { samples } from './samples'
 import { useSimulator } from './state/useSimulator'
@@ -41,6 +44,16 @@ export default function App() {
           lineStages={highlighted}
         />
       </main>
+      <div className="grid grid-cols-3 items-start gap-3 px-3 pb-3">
+        <RegisterPanel snapshot={state.loaded ? state.snapshot : null} changed={state.changedRegs} />
+        <MemoryPanel
+          address={state.memoryAddress}
+          words={state.loaded ? state.memory : []}
+          changed={state.changedWords}
+          onShow={simulator.showMemory}
+        />
+        <MetricsPanel metrics={state.loaded ? (state.snapshot?.metrics ?? null) : null} />
+      </div>
     </div>
   )
 }
