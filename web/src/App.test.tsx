@@ -52,9 +52,18 @@ test('registers, memory and metrics follow a run', async () => {
   fireEvent.click(button('Stack'))
   fireEvent.change(screen.getByLabelText('Speed'), { target: { value: 'max' } })
   fireEvent.click(button('Run'))
-  await waitFor(() => expect(screen.getByText(/halted/)).toBeTruthy())
+  await waitFor(() => expect(screen.getByText(/· halted/)).toBeTruthy())
   expect(screen.getByRole('region', { name: 'Memory' }).textContent).toContain('fffffffe')
   expect(screen.getByRole('region', { name: 'Registers' }).textContent).toContain('0xfffffffe')
   fireEvent.click(button('Show decimal'))
   expect(screen.getByRole('region', { name: 'Registers' }).textContent).toContain('t0-2')
+})
+
+test('a load-use stall is shown and explained', async () => {
+  await open()
+  fireEvent.change(screen.getByLabelText('Sample program'), { target: { value: '03_load_use.s' } })
+  for (let i = 0; i < 5; i++) fireEvent.click(button('Step'))
+  const events = screen.getByRole('region', { name: 'What happened this cycle' }).textContent
+  expect(events).toMatch(/waits one cycle: lw t0, .* is still loading t0\./)
+  expect(screen.getByRole('region', { name: 'Pipeline' }).textContent).toContain('stall')
 })

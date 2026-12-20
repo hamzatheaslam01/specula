@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { ConfigBar } from './components/ConfigBar'
+import { EventPanel } from './components/EventPanel'
 import { lineStages } from './components/lineStages'
 import { MemoryPanel } from './components/MemoryPanel'
 import { MetricsPanel } from './components/MetricsPanel'
+import { PipelineView } from './components/PipelineView'
 import { ProgramEditor } from './components/ProgramEditor'
 import { RegisterPanel } from './components/RegisterPanel'
 import { Toolbar } from './components/Toolbar'
@@ -15,8 +17,10 @@ export default function App() {
   const [source, setSource] = useState('')
   const [sample, setSample] = useState('')
 
+  const record = state.snapshot?.record ?? null
+  const listing = state.loaded?.listing ?? []
   const stale = state.loaded !== null && state.loaded.source !== source
-  const highlighted = stale || !state.loaded ? new Map<number, number[]>() : lineStages(state.snapshot?.record ?? null, state.loaded.listing)
+  const highlighted = stale || !state.loaded ? new Map<number, number[]>() : lineStages(record, listing)
 
   const chooseSample = (name: string) => {
     const chosen = samples.find((s) => s.name === name)
@@ -43,6 +47,10 @@ export default function App() {
           errors={state.errors}
           lineStages={highlighted}
         />
+        <div className="flex min-w-0 flex-col gap-3">
+          <PipelineView record={record} listing={listing} />
+          <EventPanel record={record} history={state.history} listing={listing} halt={state.snapshot?.halt ?? null} />
+        </div>
       </main>
       <div className="grid grid-cols-3 items-start gap-3 px-3 pb-3">
         <RegisterPanel snapshot={state.loaded ? state.snapshot : null} changed={state.changedRegs} />
