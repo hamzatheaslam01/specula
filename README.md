@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the address it prints, normally <http://localhost:5173>. For a production build, run `npm run build` and then `npm run preview`. To test: `npm run typecheck` and `npm test`.
+Open the address it prints, normally <http://localhost:5173>. For a production build, run `npm run build` and then `npm run preview`. To test: `npm run typecheck`, `npm test` and, for the browser test, `npm run e2e` (uses the installed Microsoft Edge).
 
 ## Build and test the engine
 
