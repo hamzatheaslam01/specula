@@ -73,11 +73,10 @@ void compare(const char* source, const Config& config) {
 }  // namespace
 
 TEST_CASE("pipeline and interpreter in lockstep") {
-  const Config configs[] = {
-      {false, PredictorKind::NotTaken},
-      {true, PredictorKind::NotTaken},
-  };
-  for (const Config& config : configs) {
-    for (const char* source : kPrograms) compare(source, config);
+  for (const bool forwarding : {false, true}) {
+    for (const PredictorKind predictor :
+         {PredictorKind::NotTaken, PredictorKind::Taken, PredictorKind::OneBit, PredictorKind::TwoBit}) {
+      for (const char* source : kPrograms) compare(source, Config{forwarding, predictor});
+    }
   }
 }

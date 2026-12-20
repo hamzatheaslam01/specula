@@ -12,7 +12,10 @@ void Pipeline::Slot::fail(HaltReason reason) {
 }
 
 Pipeline::Pipeline(const Program& program, const Config& config)
-    : words_(program.words), config_(config), memory_(program.data) {
+    : words_(program.words),
+      config_(config),
+      memory_(program.data),
+      predictor_(config.predictor, config.predictor_entries) {
   regs_[2] = kInitialSp;
   if (config_.max_cycles == 0) {
     halt_ = HaltReason::CycleLimit;
@@ -37,7 +40,8 @@ Pipeline::Slot Pipeline::fetch(std::uint32_t& next_pc) const {
     slot.fail(HaltReason::IllegalInstruction);
     return slot;
   }
-  if (slot.insn.kind == Kind::Jal) {
+  if (slot.insn.kind == Kind::Branch) slot.predicted = predictor_.predict(pc_);
+  if (slot.insn.kind == Kind::Jal || slot.predicted) {
     const std::uint32_t target = pc_ + static_cast<std::uint32_t>(slot.insn.imm);
     if (target % 4 == 0) next_pc = target;  // otherwise EX reports the fault
   }
@@ -144,6 +148,9 @@ std::optional<std::uint32_t> Pipeline::execute(Slot& slot, std::vector<Event>& e
         break;
       }
       Event event{Event::Type::Branch};
+      event.state_before = predictor_.state(slot.pc);
+      predictor_.update(slot.pc, slot.taken);
+      event.state_after = predictor_.state(slot.pc);
       event.seq = slot.seq;
       event.pc = slot.pc;
       event.predicted = slot.predicted;

@@ -9,6 +9,7 @@
 #include "specula/interpreter.hpp"
 #include "specula/isa.hpp"
 #include "specula/memory.hpp"
+#include "specula/predictor.hpp"
 #include "specula/types.hpp"
 
 namespace specula {
@@ -74,6 +75,7 @@ class Pipeline {
   std::vector<std::uint32_t> words_;
   Config config_;
   DataMemory memory_;
+  BranchPredictor predictor_;
   std::array<std::uint32_t, 32> regs_{};
   Metrics metrics_;
   Slot id_, ex_, mem_, wb_;
