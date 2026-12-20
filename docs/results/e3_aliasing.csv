@@ -1,0 +1,5 @@
+program,predictor,entries,branches,mispredictions,cycles
+16_branch_alias,one_bit,64,61,59,246
+16_branch_alias,one_bit,128,61,2,132
+16_branch_alias,two_bit,64,61,31,190
+16_branch_alias,two_bit,128,61,2,132

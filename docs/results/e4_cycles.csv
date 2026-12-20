@@ -1,0 +1,9 @@
+program,forwarding,predictor,cycles,retired,startup_cycles,data_stall_cycles,control_flush_cycles
+10_bubble_sort,on,not_taken,342,228,4,28,82
+10_bubble_sort,on,taken,304,228,4,28,44
+10_bubble_sort,on,one_bit,322,228,4,28,62
+10_bubble_sort,on,two_bit,310,228,4,28,50
+10_bubble_sort,off,not_taken,450,228,4,136,82
+10_bubble_sort,off,taken,412,228,4,136,44
+10_bubble_sort,off,one_bit,430,228,4,136,62
+10_bubble_sort,off,two_bit,418,228,4,136,50

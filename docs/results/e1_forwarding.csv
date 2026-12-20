@@ -1,0 +1,9 @@
+program,forwarding,cycles,cpi,data_stall_cycles,speedup
+02_raw_chain,on,9,1.8,0,1.667
+02_raw_chain,off,15,3.0,6,1.667
+03_load_use,on,14,1.555556,1,1.571
+03_load_use,off,22,2.444444,9,1.571
+06_loop_sum,on,41,1.242424,0,1.537
+06_loop_sum,off,63,1.909091,22,1.537
+10_bubble_sort,on,310,1.359649,28,1.348
+10_bubble_sort,off,418,1.833333,136,1.348
