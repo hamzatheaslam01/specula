@@ -4,7 +4,11 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(specula_core STATIC engine/src/version.cpp)
+add_library(specula_core STATIC
+  engine/src/alu.cpp
+  engine/src/isa.cpp
+  engine/src/types.cpp
+  engine/src/version.cpp)
 target_include_directories(specula_core PUBLIC engine/include)
 target_compile_options(specula_core PUBLIC -Wall -Wextra -Wpedantic -Wconversion -Werror)
 
