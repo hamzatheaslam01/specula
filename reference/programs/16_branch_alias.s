@@ -1,0 +1,72 @@
+# Two branches 256 bytes apart share entry 2 of a 64-entry table and fight over it.
+    li   s0, 30
+loop:
+    addi s0, s0, -1
+    bltz s0, out            # taken only to leave; pc = 0x008
+    j    far
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+far:
+    bgez s0, loop           # always taken until the end; pc = 0x108
+out:
+    ebreak

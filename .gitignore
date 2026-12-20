@@ -1,0 +1,6 @@
+node_modules/
+dist/
+__pycache__/
+diff_fail.s
+test-results/
+playwright-report/
