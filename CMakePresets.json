@@ -1,0 +1,11 @@
+{
+  "version": 6,
+  "configurePresets": [
+    { "name": "native", "generator": "Ninja", "binaryDir": "$env{HOME}/.cache/specula-build/native",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" } },
+    { "name": "asan", "inherits": "native", "binaryDir": "$env{HOME}/.cache/specula-build/asan",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SPECULA_SANITIZE": "ON" } },
+    { "name": "wasm", "inherits": "native", "binaryDir": "$env{HOME}/.cache/specula-build/wasm",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } }
+  ]
+}
