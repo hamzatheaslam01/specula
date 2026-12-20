@@ -956,21 +956,21 @@ For E3, the oracle gives `one_bit`: 59 mispredictions with 64 entries and 2 with
 
 ### 10.1 Proposal coverage
 
-| Proposal item | Priority there | Specified in | Built in | Proved by |
-|---|---|---|---|---|
-| RV32I subset execution (4.1) | Must | 4.1–4.3 | T1.1, T1.2, T1.4 | Diff, sequential stage |
-| Assembly input (4.6) | Implied | 4.4 | T1.3 | Diff, asm stage |
-| Five-stage pipeline, cycle stepping (4.2) | Must | 5.1, 5.2 | T2.1, T2.2 | Trace comparison |
-| Hazard detection, stalls, flushing, forwarding (4.3) | Must | 5.2, 5.3 | T2.2, T3.1 | Trace comparison, unit tests |
-| Reason shown for each stall or flush (4.3) | Must | 6.3, 7 | T3.3, T4.4 | Sentence tests |
-| At least two predictors; all four (4.4) | Must; should | 5.4 | T3.2 | Diff, 8 configurations |
-| Performance metrics (7) | Must | 5.6 | T2.1, T3.3 | Identities, golden values |
-| Register, memory, pipeline views (4.6) | Should | 7 | T4.3–T4.5 | Browser checks |
-| Charts and repeatable comparisons (4.6, 7) | Should | 7, 9 | T4.6, T5.1 | Section 9 values |
-| Test programs and experiments (8) | Expected | 9 | T5.1 | CSV files |
-| Documentation and limitations (6) | Expected | 2 | T5.3 | Fresh-clone build |
-| Out-of-order model (4.5) | Stretch | A | After T5.4 | Appendix A |
-| Cache simulation (9) | Optional | Not planned | | |
+| Proposal item | Priority there | Specified in | Built in | Proved by | Status, checked 2026-12-20 |
+|---|---|---|---|---|---|
+| RV32I subset execution (4.1) | Must | 4.1–4.3 | T1.1, T1.2, T1.4 | Diff, sequential stage | Done: `diff` and unit tests pass |
+| Assembly input (4.6) | Implied | 4.4 | T1.3 | Diff, asm stage | Done: `diff --stage asm` passes |
+| Five-stage pipeline, cycle stepping (4.2) | Must | 5.1, 5.2 | T2.1, T2.2 | Trace comparison | Done: traces match on 2,000 random programs |
+| Hazard detection, stalls, flushing, forwarding (4.3) | Must | 5.2, 5.3 | T2.2, T3.1 | Trace comparison, unit tests | Done: traces match; unit tests pass |
+| Reason shown for each stall or flush (4.3) | Must | 6.3, 7 | T3.3, T4.4 | Sentence tests | Done: sentence tests and browser test pass |
+| At least two predictors; all four (4.4) | Must; should | 5.4 | T3.2 | Diff, 8 configurations | Done: all four, `diff` in 8 configurations |
+| Performance metrics (7) | Must | 5.6 | T2.1, T3.3 | Identities, golden values | Done: identities tested; 128 golden comparisons pass |
+| Register, memory, pipeline views (4.6) | Should | 7 | T4.3–T4.5 | Browser checks | Done: component tests and browser checks |
+| Charts and repeatable comparisons (4.6, 7) | Should | 7, 9 | T4.6, T5.1 | Section 9 values | Done: Compare tab; values match section 9 |
+| Test programs and experiments (8) | Expected | 9 | T5.1 | CSV files | Done: `docs/results/` matches section 9 |
+| Documentation and limitations (6) | Expected | 2 | T5.3 | Fresh-clone build | Done: `docs/`; README followed in a fresh clone |
+| Out-of-order model (4.5) | Stretch | A | After T5.4 | Appendix A | Not built (optional) |
+| Cache simulation (9) | Optional | Not planned | | | Not built (out of scope) |
 
 ### 10.2 Risks
 

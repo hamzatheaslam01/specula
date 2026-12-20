@@ -4,14 +4,14 @@
 <rect x="48" y="28" width="10" height="10" fill="#2a78d6"/><text x="62" y="37" fill="#444444">64 entries</text>
 <rect x="142" y="28" width="10" height="10" fill="#eb6834"/><text x="156" y="37" fill="#444444">128 entries</text>
 <line x1="48" x2="748" y1="284.0" y2="284.0" stroke="#e7e5e4"/><text x="42" y="288.0" text-anchor="end" fill="#666666">0</text>
-<line x1="48" x2="748" y1="227.0" y2="227.0" stroke="#e7e5e4"/><text x="42" y="231.0" text-anchor="end" fill="#666666">14.75</text>
-<line x1="48" x2="748" y1="170.0" y2="170.0" stroke="#e7e5e4"/><text x="42" y="174.0" text-anchor="end" fill="#666666">29.5</text>
-<line x1="48" x2="748" y1="113.0" y2="113.0" stroke="#e7e5e4"/><text x="42" y="117.0" text-anchor="end" fill="#666666">44.25</text>
-<line x1="48" x2="748" y1="56.0" y2="56.0" stroke="#e7e5e4"/><text x="42" y="60.0" text-anchor="end" fill="#666666">59</text>
-<rect x="187.0" y="56.0" width="34.0" height="228.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>one_bit, 64 entries: 59</title></rect>
-<rect x="223.0" y="276.3" width="34.0" height="7.7" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>one_bit, 128 entries: 2</title></rect>
+<line x1="48" x2="748" y1="227.0" y2="227.0" stroke="#e7e5e4"/><text x="42" y="231.0" text-anchor="end" fill="#666666">15</text>
+<line x1="48" x2="748" y1="170.0" y2="170.0" stroke="#e7e5e4"/><text x="42" y="174.0" text-anchor="end" fill="#666666">30</text>
+<line x1="48" x2="748" y1="113.0" y2="113.0" stroke="#e7e5e4"/><text x="42" y="117.0" text-anchor="end" fill="#666666">45</text>
+<line x1="48" x2="748" y1="56.0" y2="56.0" stroke="#e7e5e4"/><text x="42" y="60.0" text-anchor="end" fill="#666666">60</text>
+<rect x="187.0" y="59.8" width="34.0" height="224.2" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>one_bit, 64 entries: 59</title></rect>
+<rect x="223.0" y="276.4" width="34.0" height="7.6" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>one_bit, 128 entries: 2</title></rect>
 <text x="223.0" y="300" text-anchor="middle" fill="#444444">one_bit</text>
-<rect x="537.0" y="164.2" width="34.0" height="119.8" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>two_bit, 64 entries: 31</title></rect>
-<rect x="573.0" y="276.3" width="34.0" height="7.7" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>two_bit, 128 entries: 2</title></rect>
+<rect x="537.0" y="166.2" width="34.0" height="117.8" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>two_bit, 64 entries: 31</title></rect>
+<rect x="573.0" y="276.4" width="34.0" height="7.6" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>two_bit, 128 entries: 2</title></rect>
 <text x="573.0" y="300" text-anchor="middle" fill="#444444">two_bit</text>
 </svg>

@@ -6,48 +6,48 @@
 <rect x="208" y="28" width="10" height="10" fill="#1baf7a"/><text x="222" y="37" fill="#444444">data stall</text>
 <rect x="302" y="28" width="10" height="10" fill="#eda100"/><text x="316" y="37" fill="#444444">control flush</text>
 <line x1="48" x2="748" y1="284.0" y2="284.0" stroke="#e7e5e4"/><text x="42" y="288.0" text-anchor="end" fill="#666666">0</text>
-<line x1="48" x2="748" y1="227.0" y2="227.0" stroke="#e7e5e4"/><text x="42" y="231.0" text-anchor="end" fill="#666666">112.5</text>
-<line x1="48" x2="748" y1="170.0" y2="170.0" stroke="#e7e5e4"/><text x="42" y="174.0" text-anchor="end" fill="#666666">225</text>
-<line x1="48" x2="748" y1="113.0" y2="113.0" stroke="#e7e5e4"/><text x="42" y="117.0" text-anchor="end" fill="#666666">337.5</text>
-<line x1="48" x2="748" y1="56.0" y2="56.0" stroke="#e7e5e4"/><text x="42" y="60.0" text-anchor="end" fill="#666666">450</text>
-<rect x="73.8" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/not_taken, completed: 228</title></rect>
-<rect x="73.8" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/not_taken, startup: 4</title></rect>
-<rect x="73.8" y="152.3" width="34.0" height="14.2" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/not_taken, data stall: 28</title></rect>
-<rect x="73.8" y="110.7" width="34.0" height="41.5" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/not_taken, control flush: 82</title></rect>
+<line x1="48" x2="748" y1="227.0" y2="227.0" stroke="#e7e5e4"/><text x="42" y="231.0" text-anchor="end" fill="#666666">125</text>
+<line x1="48" x2="748" y1="170.0" y2="170.0" stroke="#e7e5e4"/><text x="42" y="174.0" text-anchor="end" fill="#666666">250</text>
+<line x1="48" x2="748" y1="113.0" y2="113.0" stroke="#e7e5e4"/><text x="42" y="117.0" text-anchor="end" fill="#666666">375</text>
+<line x1="48" x2="748" y1="56.0" y2="56.0" stroke="#e7e5e4"/><text x="42" y="60.0" text-anchor="end" fill="#666666">500</text>
+<rect x="73.8" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/not_taken, completed: 228</title></rect>
+<rect x="73.8" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/not_taken, startup: 4</title></rect>
+<rect x="73.8" y="165.4" width="34.0" height="12.8" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/not_taken, data stall: 28</title></rect>
+<rect x="73.8" y="128.0" width="34.0" height="37.4" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/not_taken, control flush: 82</title></rect>
 <text x="91.8" y="300" text-anchor="middle" fill="#444444">on/not_taken</text>
-<rect x="161.2" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/taken, completed: 228</title></rect>
-<rect x="161.2" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/taken, startup: 4</title></rect>
-<rect x="161.2" y="152.3" width="34.0" height="14.2" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/taken, data stall: 28</title></rect>
-<rect x="161.2" y="130.0" width="34.0" height="22.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/taken, control flush: 44</title></rect>
+<rect x="161.2" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/taken, completed: 228</title></rect>
+<rect x="161.2" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/taken, startup: 4</title></rect>
+<rect x="161.2" y="165.4" width="34.0" height="12.8" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/taken, data stall: 28</title></rect>
+<rect x="161.2" y="145.4" width="34.0" height="20.1" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/taken, control flush: 44</title></rect>
 <text x="179.2" y="300" text-anchor="middle" fill="#444444">on/taken</text>
-<rect x="248.8" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/one_bit, completed: 228</title></rect>
-<rect x="248.8" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/one_bit, startup: 4</title></rect>
-<rect x="248.8" y="152.3" width="34.0" height="14.2" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/one_bit, data stall: 28</title></rect>
-<rect x="248.8" y="120.9" width="34.0" height="31.4" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/one_bit, control flush: 62</title></rect>
+<rect x="248.8" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/one_bit, completed: 228</title></rect>
+<rect x="248.8" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/one_bit, startup: 4</title></rect>
+<rect x="248.8" y="165.4" width="34.0" height="12.8" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/one_bit, data stall: 28</title></rect>
+<rect x="248.8" y="137.2" width="34.0" height="28.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/one_bit, control flush: 62</title></rect>
 <text x="266.8" y="300" text-anchor="middle" fill="#444444">on/one_bit</text>
-<rect x="336.2" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/two_bit, completed: 228</title></rect>
-<rect x="336.2" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/two_bit, startup: 4</title></rect>
-<rect x="336.2" y="152.3" width="34.0" height="14.2" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/two_bit, data stall: 28</title></rect>
-<rect x="336.2" y="126.9" width="34.0" height="25.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/two_bit, control flush: 50</title></rect>
+<rect x="336.2" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>on/two_bit, completed: 228</title></rect>
+<rect x="336.2" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>on/two_bit, startup: 4</title></rect>
+<rect x="336.2" y="165.4" width="34.0" height="12.8" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>on/two_bit, data stall: 28</title></rect>
+<rect x="336.2" y="142.6" width="34.0" height="22.8" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>on/two_bit, control flush: 50</title></rect>
 <text x="354.2" y="300" text-anchor="middle" fill="#444444">on/two_bit</text>
-<rect x="423.8" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/not_taken, completed: 228</title></rect>
-<rect x="423.8" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/not_taken, startup: 4</title></rect>
-<rect x="423.8" y="97.5" width="34.0" height="68.9" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/not_taken, data stall: 136</title></rect>
-<rect x="423.8" y="56.0" width="34.0" height="41.5" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/not_taken, control flush: 82</title></rect>
+<rect x="423.8" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/not_taken, completed: 228</title></rect>
+<rect x="423.8" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/not_taken, startup: 4</title></rect>
+<rect x="423.8" y="116.2" width="34.0" height="62.0" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/not_taken, data stall: 136</title></rect>
+<rect x="423.8" y="78.8" width="34.0" height="37.4" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/not_taken, control flush: 82</title></rect>
 <text x="441.8" y="300" text-anchor="middle" fill="#444444">off/not_taken</text>
-<rect x="511.2" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/taken, completed: 228</title></rect>
-<rect x="511.2" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/taken, startup: 4</title></rect>
-<rect x="511.2" y="97.5" width="34.0" height="68.9" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/taken, data stall: 136</title></rect>
-<rect x="511.2" y="75.3" width="34.0" height="22.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/taken, control flush: 44</title></rect>
+<rect x="511.2" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/taken, completed: 228</title></rect>
+<rect x="511.2" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/taken, startup: 4</title></rect>
+<rect x="511.2" y="116.2" width="34.0" height="62.0" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/taken, data stall: 136</title></rect>
+<rect x="511.2" y="96.1" width="34.0" height="20.1" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/taken, control flush: 44</title></rect>
 <text x="529.2" y="300" text-anchor="middle" fill="#444444">off/taken</text>
-<rect x="598.8" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/one_bit, completed: 228</title></rect>
-<rect x="598.8" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/one_bit, startup: 4</title></rect>
-<rect x="598.8" y="97.5" width="34.0" height="68.9" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/one_bit, data stall: 136</title></rect>
-<rect x="598.8" y="66.1" width="34.0" height="31.4" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/one_bit, control flush: 62</title></rect>
+<rect x="598.8" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/one_bit, completed: 228</title></rect>
+<rect x="598.8" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/one_bit, startup: 4</title></rect>
+<rect x="598.8" y="116.2" width="34.0" height="62.0" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/one_bit, data stall: 136</title></rect>
+<rect x="598.8" y="87.9" width="34.0" height="28.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/one_bit, control flush: 62</title></rect>
 <text x="616.8" y="300" text-anchor="middle" fill="#444444">off/one_bit</text>
-<rect x="686.2" y="168.5" width="34.0" height="115.5" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/two_bit, completed: 228</title></rect>
-<rect x="686.2" y="166.5" width="34.0" height="2.0" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/two_bit, startup: 4</title></rect>
-<rect x="686.2" y="97.5" width="34.0" height="68.9" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/two_bit, data stall: 136</title></rect>
-<rect x="686.2" y="72.2" width="34.0" height="25.3" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/two_bit, control flush: 50</title></rect>
+<rect x="686.2" y="180.0" width="34.0" height="104.0" fill="#2a78d6" stroke="#ffffff" stroke-width="1"><title>off/two_bit, completed: 228</title></rect>
+<rect x="686.2" y="178.2" width="34.0" height="1.8" fill="#eb6834" stroke="#ffffff" stroke-width="1"><title>off/two_bit, startup: 4</title></rect>
+<rect x="686.2" y="116.2" width="34.0" height="62.0" fill="#1baf7a" stroke="#ffffff" stroke-width="1"><title>off/two_bit, data stall: 136</title></rect>
+<rect x="686.2" y="93.4" width="34.0" height="22.8" fill="#eda100" stroke="#ffffff" stroke-width="1"><title>off/two_bit, control flush: 50</title></rect>
 <text x="704.2" y="300" text-anchor="middle" fill="#444444">off/two_bit</text>
 </svg>

@@ -51,11 +51,21 @@ def experiments(cli):
     return {"e1_forwarding": e1, "e2_predictors": e2, "e3_aliasing": e3, "e4_cycles": e4}
 
 
+def axis_top(value):
+    """The first multiple of four round steps that holds value."""
+    scale = 1
+    while True:
+        for step in (1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5):
+            if 4 * step * scale >= value:
+                return 4 * step * scale
+        scale *= 10
+
+
 def bar_chart(path, title, groups, series, values, stacked=False):
     """values[group][series] as an SVG bar chart."""
     width, height, left, top, bottom = 760, 340, 48, 56, 56
     plot_w, plot_h = width - left - 12, height - top - bottom
-    peak = max(sum(v) if stacked else max(v) for v in values) or 1
+    peak = axis_top(max(sum(v) if stacked else max(v) for v in values))
     slot = plot_w / len(groups)
     bar = min(36, slot * 0.7 / (1 if stacked else len(series)))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
