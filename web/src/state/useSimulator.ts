@@ -158,7 +158,7 @@ export function useSimulator() {
         type: 'sync',
         view: view(session, snapshot),
         status: halted ? 'halted' : status,
-        message: halted ? 'Halted.' : status === 'running' ? 'Running.' : 'Paused.',
+        message: halted ? `Halted: ${snapshot.halt?.reason}.` : '',
       })
       return halted
     }
@@ -202,7 +202,7 @@ export function useSimulator() {
         const session = sessionRef.current
         const { status } = stateRef.current
         if (!session || (status !== 'ready' && status !== 'paused') || frameRef.current !== null) return
-        dispatch({ type: 'status', status: 'running', message: 'Running.' })
+        dispatch({ type: 'status', status: 'running', message: '' })
         let previous: number | null = null
         let owed = 1 // the first frame steps at once
         const frame = (time: number) => {
@@ -226,7 +226,7 @@ export function useSimulator() {
       pause() {
         if (frameRef.current === null) return
         stopFrames()
-        dispatch({ type: 'status', status: 'paused', message: 'Paused.' })
+        dispatch({ type: 'status', status: 'paused', message: '' })
       },
 
       reset() {
