@@ -1,6 +1,17 @@
 # SPECULA
 
-An interactive RISC-V pipeline simulator: a C++ engine compiled to WebAssembly, with a React + TypeScript interface. Step through a program and see forwarding, stalls, branch prediction and flushes, then compare configurations.
+An interactive simulator for a five-stage RISC-V pipeline that runs in the browser.
+
+Write a small RV32I assembly program, step through it one clock cycle at a time, and see why the processor forwards a value, stalls, or throws instructions away after a wrong branch guess. The simulation engine is written in C++ and compiled to WebAssembly, with a React and TypeScript interface. There is no server.
+
+## Features
+
+- Built-in assembler with line-numbered error messages, and 16 sample programs
+- Five pipeline stages, a cycle-by-cycle pipeline diagram and a plain sentence for each hazard
+- Forwarding on or off, and four branch predictors: always not taken, always taken, 1-bit and 2-bit
+- Registers, memory, CPI, IPC, prediction accuracy and a breakdown of where the cycles went
+- A comparison of all 8 configurations, with charts and CSV download
+- Checked against a sequential interpreter and an independent Python reference model
 
 ## Run the interface
 
