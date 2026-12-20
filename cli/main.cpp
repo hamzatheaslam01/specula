@@ -8,6 +8,7 @@
 #include "specula/interpreter.hpp"
 #include "specula/isa.hpp"
 #include "specula/json.hpp"
+#include "specula/pipeline.hpp"
 #include "specula/types.hpp"
 
 namespace {
@@ -188,6 +189,32 @@ int run_sequential(const specula::Program& program, const Options& options) {
   return 0;
 }
 
+int run_pipeline(const specula::Program& program, const Options& options) {
+  specula::Pipeline pipeline(program, options.config);
+  while (!pipeline.halted()) {
+    pipeline.tick();
+    if (options.trace) std::printf("%s\n", specula::format_trace(*pipeline.last_record()).c_str());
+  }
+  if (options.trace) return 0;
+  const specula::Metrics& metrics = pipeline.metrics();
+  if (!options.json) {
+    const auto reason = specula::to_string(pipeline.halt_reason());
+    std::printf("halted: %.*s at 0x%x after %llu cycles, %llu instructions\n",
+                static_cast<int>(reason.size()), reason.data(), pipeline.halt_pc(),
+                static_cast<unsigned long long>(metrics.cycles),
+                static_cast<unsigned long long>(metrics.retired));
+    return 0;
+  }
+  JsonWriter json;
+  json.begin_object();
+  write_state(json, pipeline.halt_reason(), pipeline.halt_pc(), pipeline.regs(), pipeline.memory());
+  json.key("metrics");
+  specula::write_metrics(json, metrics);
+  json.end_object();
+  print(json);
+  return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -212,6 +239,5 @@ int main(int argc, char** argv) {
     return 0;
   }
   if (options->sequential) return run_sequential(result.program, *options);
-  std::fputs("specula: the pipeline is not implemented yet; use --sequential\n", stderr);
-  return 2;
+  return run_pipeline(result.program, *options);
 }

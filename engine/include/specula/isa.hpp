@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <string>
+#include <string_view>
 
 namespace specula {
 
@@ -21,5 +22,6 @@ struct Insn {
 };
 Insn decode(std::uint32_t word);
 std::string disassemble(std::uint32_t word, std::uint32_t pc);
+std::string_view register_name(std::uint8_t reg);  // the ABI name
 
 }  // namespace specula

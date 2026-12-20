@@ -118,6 +118,8 @@ Insn decode(std::uint32_t word) {
   return insn;
 }
 
+std::string_view register_name(std::uint8_t reg) { return kRegisters[reg & 31u]; }
+
 std::string disassemble(std::uint32_t word, std::uint32_t pc) {
   const Insn insn = decode(word);
   if (insn.op == Op::Illegal) return ".word 0x" + hex(word, 8);

@@ -11,6 +11,7 @@ add_library(specula_core STATIC
   engine/src/isa.cpp
   engine/src/json.cpp
   engine/src/memory.cpp
+  engine/src/pipeline.cpp
   engine/src/types.cpp
   engine/src/version.cpp)
 target_include_directories(specula_core PUBLIC engine/include)

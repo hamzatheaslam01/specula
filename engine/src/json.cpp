@@ -66,4 +66,32 @@ void JsonWriter::boolean(bool value) { raw(value ? "true" : "false"); }
 
 void JsonWriter::null() { raw("null"); }
 
+void write_metrics(JsonWriter& json, const Metrics& metrics) {
+  const auto count = [&json](std::string_view name, std::uint64_t value) {
+    json.key(name);
+    json.integer(static_cast<std::int64_t>(value));
+  };
+  const auto ratio = [&json](std::string_view name, std::uint64_t top, std::uint64_t bottom) {
+    json.key(name);
+    if (bottom == 0) {
+      json.null();
+    } else {
+      json.number(static_cast<double>(top) / static_cast<double>(bottom));
+    }
+  };
+  json.begin_object();
+  count("cycles", metrics.cycles);
+  count("retired", metrics.retired);
+  count("startup_cycles", metrics.startup_cycles);
+  count("data_stall_cycles", metrics.data_stall_cycles);
+  count("control_flush_cycles", metrics.control_flush_cycles);
+  count("branches", metrics.branches);
+  count("mispredictions", metrics.mispredictions);
+  count("jalr_redirects", metrics.jalr_redirects);
+  ratio("cpi", metrics.cycles, metrics.retired);
+  ratio("ipc", metrics.retired, metrics.cycles);
+  ratio("prediction_accuracy", metrics.branches - metrics.mispredictions, metrics.branches);
+  json.end_object();
+}
+
 }  // namespace specula

@@ -3,6 +3,8 @@
 #include <string>
 #include <string_view>
 
+#include "specula/pipeline.hpp"
+
 namespace specula {
 
 // A small JSON writer. Call key() before each value inside an object.
@@ -30,5 +32,7 @@ class JsonWriter {
   std::string out_;
   bool need_comma_ = false;
 };
+
+void write_metrics(JsonWriter& json, const Metrics& metrics);  // the fields of section 5.6
 
 }  // namespace specula
